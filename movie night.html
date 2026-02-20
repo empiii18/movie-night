@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vampire Movie Night</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a0d1f;
+            --secondary-color: #2d1b3d;
+            --accent-color: #9d4edd;
+            --accent-light: #c77dff;
+            --text-primary: #f8f9fa;
+            --text-secondary: #e9ecef;
+            --card-bg: rgba(45, 27, 61, 0.7);
+            --card-hover: rgba(157, 78, 221, 0.2);
+            --neon-glow: 0 0 15px rgba(157, 78, 221, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(199, 125, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+
+        .page {
+            opacity: 1;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .page.hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-light);
+            text-shadow: var(--neon-glow);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .movie-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--neon-glow);
+            border-color: var(--accent-light);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .movie-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .movie-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+            color: var(--accent-light);
+        }
+
+        .movie-card .year {
+            display: block;
+            text-align: center;
+            padding-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .selected-movie {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .selected-movie img {
+            max-width: 100%;
+            width: 400px;
+            height: auto;
+            border-radius: 15px;
+            border: 2px solid var(--accent-light);
+            box-shadow: var(--neon-glow);
+            margin-bottom: 1.5rem;
+        }
+
+        .movie-info {
+            text-align: center;
+        }
+
+        .movie-info h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-light);
+        }
+
+        .movie-info p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .discord-section {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+        }
+
+        .qr-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .qr-container img {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-light);
+        }
+
+        .placeholder-note {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .discord-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .discord-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+        }
+
+        .discord-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(157, 78, 221, 0.6);
+        }
+
+        .back-button {
+            background: transparent;
+            color: var(--accent-light);
+            border: 2px solid var(--accent-light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .back-button:hover {
+            background-color: var(--accent-light);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .movie-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .movie-card img {
+                height: 300px;
+            }
+
+            .selected-movie img {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .movie-info h2 {
+                font-size: 1.8rem;
+            }
+
+            .discord-section {
+                padding: 1.5rem;
+            }
+
+            .qr-container img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .movie-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .discord-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Selection Page -->
+        <div id="selection-page" class="page">
+            <header>
+                <h1>Hi Ateee! ✨</h1>
+                <p>Since mahilig ka sa horror and vampires, pick your poison for our movie night!</p>
+            </header>
+            
+            <main>
+                <div class="movie-grid">
+                    <div class="movie-card" data-movie="fright-night" data-code="FN11" data-title="Fright Night">
+                        <img src="https://i.imgur.com/0sLAKFJ.png" alt="Fright Night (2011)">
+                        <h3>Fright Night</h3>
+                        <span class="year">2011</span>
+                    </div>
+                    
+                    <div class="movie-card" data-movie="twilight" data-code="T08" data-title="Twilight">
+                        <img src="https://i.imgur.com/Y20eKtq.png" alt="Twilight (2008)">
+                        <h3>Twilight</h3>
+                        <span class="year">2008</span>
+                    </div>
+                    
+                    <div class="movie-card" data-movie="lost-boys" data-code="TSB87" data-title="The Lost Boys">
+                        <img src="https://i.imgur.com/RZbREeU.png" alt="The Lost Boys (1987)">
+                        <h3>The Lost Boys</h3>
+                        <span class="year">1987</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Confirmation Page -->
+        <div id="confirmation-page" class="page hidden">
+            <header>
+                <h1>Solid choice! 🧛‍♂️</h1>
+            </header>
+            
+            <main>
+                <div class="selected-movie">
+                    <img id="selected-poster" src="" alt="Selected Movie">
+                    <div class="movie-info">
+                        <h2 id="selected-title"></h2>
+                        <p id="selected-code"></p>
+                    </div>
+                </div>
+                
+                <div class="discord-section">
+                    <div class="qr-container">
+                        <img src="https://i.imgur.com/u98sAJR.png" alt="Discord QR Code">
+                        <p class="placeholder-note">Replace this with your Discord QR code</p>
+                    </div>
+                    <p class="discord-text">Join here and message me the code + what time ka available! 🫡</p>
+                    <a href="https://discord.gg/An78ZQsfRd" class="discord-button">Join Discord</a>
+                </div>
+            </main>
+            
+            <footer>
+                <button id="back-button" class="back-button">← Back to Selection</button>
+            </footer>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectionPage = document.getElementById('selection-page');
+            const confirmationPage = document.getElementById('confirmation-page');
+            const movieCards = document.querySelectorAll('.movie-card');
+            const backButton = document.getElementById('back-button');
+            const selectedPoster = document.getElementById('selected-poster');
+            const selectedTitle = document.getElementById('selected-title');
+            const selectedCode = document.getElementById('selected-code');
+
+            // Movie selection handler
+            movieCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const movieTitle = this.dataset.title;
+                    const movieCode = this.dataset.code;
+                    const posterSrc = this.querySelector('img').src;
+
+                    // Update confirmation page with selected movie
+                    selectedPoster.src = posterSrc;
+                    selectedPoster.alt = movieTitle;
+                    selectedTitle.textContent = movieTitle;
+                    selectedCode.textContent = `Code: ${movieCode}`;
+
+                    // Animate transition to confirmation page
+                    selectionPage.classList.add('hidden');
+                    confirmationPage.classList.remove('hidden');
+                    
+                    // Smooth scroll to top
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Back button handler
+            backButton.addEventListener('click', function() {
+                confirmationPage.classList.add('hidden');
+                selectionPage.classList.remove('hidden');
+                
+                // Smooth scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Add some visual feedback on page load
+            setTimeout(() => {
+                selectionPage.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
